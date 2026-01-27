@@ -32,7 +32,7 @@ const BannersTop = () => {
   };
 
   return (
-    <div className="w-full flex justify-center">
+    <div className="w-full flex justify-center ">
       <div className="max-w-[1200px] w-full py-2">
         <Slider {...settings}>
           {banners.map((banner) => (

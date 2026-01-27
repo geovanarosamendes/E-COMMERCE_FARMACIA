@@ -1,17 +1,21 @@
 'use client';
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { useCart, CartItem } from './context/CartContext';
-import { Button } from '@mui/material';
+import { GrCart } from 'react-icons/gr';
 
 interface AddToCartButtonProps {
   product: Omit<CartItem, 'quantity'>; 
   quantity?: number; 
+  icon?:ReactNode;
+  text?: string;
 }
 
-const AddToCartButton: React.FC<AddToCartButtonProps> = ({
+const AddToCartButton = ({
   product,
   quantity = 1,
-}) => {
+  icon = <GrCart size={30} />,
+  text = 'Adicionar item',
+}: AddToCartButtonProps) => {
   const { dispatch } = useCart();
 
   const handleAddToCart = () => {
@@ -22,19 +26,18 @@ const AddToCartButton: React.FC<AddToCartButtonProps> = ({
   };
 
   return (
-    <Button
-      variant="contained"
-      color="primary"
-      onClick={handleAddToCart}
-      sx={{
-        textTransform: 'none',
-        fontWeight: 600,
-        borderRadius: 2,
-        padding: '6px 12px',
-      }}
+    <div className="flex gap-3 items-center align-center">
+      <span className="font-bold">{text}</span>
+    <button
+        type="button"
+        className="btn btn-orange"
+        onClick={handleAddToCart}
     >
-      Adicionar ao carrinho
-    </Button>
+        {icon}
+    </button>
+      
+   </div>
+   
   );
 };
 

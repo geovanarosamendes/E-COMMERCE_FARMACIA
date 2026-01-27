@@ -22,15 +22,15 @@ const Carousel = () => {
 
   const slides = [
     {
-      icon: <LocalShippingIcon sx={{ fontSize: 20, color: '#7b7f80ff' }} />,
+      icon: <LocalShippingIcon sx={{ fontSize: 20, color: 'rgb(0, 145, 113)' }} />,
       text: "Entrega grátis!",
     },
     {
-      icon: <StorefrontIcon sx={{ fontSize: 20, color: '#7b7f80ff' }} />,
+      icon: <StorefrontIcon sx={{ fontSize: 20, color: 'rgb(0, 145, 113)' }} />,
       text: "Compre pelo site e retire na loja",
     },
     {
-      icon: <LocalOfferIcon sx={{ fontSize: 20, color: '#7b7f80ff' }} />,
+      icon: <LocalOfferIcon sx={{ fontSize: 20, color: 'rgb(0, 145, 113)' }} />,
       text: "Promoções semanais em medicamentos e beleza",
     },
   ];
@@ -52,7 +52,7 @@ const Carousel = () => {
             }}
           >
             {slide.icon}
-            <Typography sx={{ fontWeight: 80, color: '#7b7f80ff' }}>
+            <Typography sx={{ fontWeight: 80, color: 'rgb(4, 133, 133)' }}>
               {slide.text}
             </Typography>
           </Box>

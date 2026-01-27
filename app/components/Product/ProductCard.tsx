@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { Box, Typography, Chip } from '@mui/material';
+import { Box, Typography, Chip, Rating, IconButton } from '@mui/material';
 import AddToCartButton from '../cart/AddToCartButton';
 import { Product } from '@/services/productService';
 import Image from 'next/image';
@@ -55,11 +55,22 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         {product.name}
       </Typography>
 
+      <Typography
+        variant="body2"
+        sx={{ fontSize: '0.7rem', maxHeight: 30,  }}
+      >
+        {product.description}
+      </Typography>
+
+        <Rating defaultValue={4} size="small" />
+
       <Typography variant="h6" sx={{ fontWeight: 700, color: '#23c4ad', fontSize: '1rem' }}>
         R$ {product.price.toFixed(2)}
       </Typography>
 
+      <Box sx={{ height: '1px', backgroundColor: '#e4e4e4', my: 0.5 }} />
       <AddToCartButton product={product} />
+  
     </Box>
   );
 };

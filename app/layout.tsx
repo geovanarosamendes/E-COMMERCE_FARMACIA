@@ -5,6 +5,9 @@ import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
 import ProviderCSS from "./components/ProviderCSS";
 import { CartProvider } from "./components/cart/context/CartContext";
+import Carousel from "./components/Banners/Carousel";
+import { ThemeProvider } from "@emotion/react";
+import { theme } from "@/theme";
 
 
 export const metadata: Metadata = {
@@ -22,8 +25,9 @@ export default function RootLayout({
       <body>
         <CartProvider>
         <ProviderCSS>
+        <Carousel/>
         <Navbar/>
-        <main className="pt-[100px] md:pt-[160px] lg:pt-[140px]">{children}</main>
+        <main className="pt-[160px] lg:pt-[140px]">{children}</main>
         <Footer/>
         </ProviderCSS>
         </CartProvider>

@@ -3,14 +3,14 @@
 @import "slick-carousel/slick/slick.css";
 @import "slick-carousel/slick/slick-theme.css";
 
-/* 🔹 Reset básico */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* 🔹 Variáveis de cor do tema */
+
 :root {
   --primary-green: #23c4ad;
   --primary-green-dark: #1aa897;
@@ -20,15 +20,17 @@
   --text-light: #fafafa;
   --bg-light: #f6f7f8;
   --border-color: #e4e4e4;
+  --bg-gray: #bdbaba;
 }
 
-/* 🔹 Estilização global */
+
 body {
   background-color: var(--bg-light);
   line-height: 1.6;
+  font-family: 'Poppins', sans-serif;
 }
 
-/* 🔹 Navbar fixa */
+
 .navbar, header {
   position: fixed;
   top: 0;
@@ -47,41 +49,50 @@ body > *:first-child {
   margin-top: 100px;
 }
 
-/* 🔹 Links com animação suave */
+
 a:hover {
   opacity: 0.8;
   transition: opacity 0.2s ease;
 }
 
-/* 🔹 Container padrão */
+
 .container {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 1rem;
 }
 
-/* 🔹 Botões globais */
+
 .btn {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 600;
-  transition: 0.2s ease-in-out;
+  display: inline-flex;         
+  align-items: center;          
+  justify-content: center; 
+  width: 44px;      
+  height: 44px;
+
+  border-radius: 50%;      
+  padding: 0;                    
+  border: none;
+
+  background: var(--primary-green);
+  color: white;
   cursor: pointer;
+
+  font-size: 16px; 
 }
 
 .main-content {
   margin-top: 80px; /* padrão para telas grandes */
 }
 
-/* Telas médias */
+
 @media (max-width: 1024px) {
   .main-content {
     margin-top: 120px;
   }
 }
 
-/* Telas pequenas */
+
 @media (max-width: 640px) {
   .main-content {
     margin-top: 150px;
@@ -96,18 +107,20 @@ a:hover {
 
 .btn-primary:hover {
   background: var(--primary-green-dark);
+  color: white;
 }
 
 .btn-orange {
   background: var(--accent-orange);
   color: white;
 }
-
 .btn-orange:hover {
   background: var(--accent-orange-dark);
 }
 
-/* 🔹 Cards padrão */
+
+
+
 .card {
   background: white;
   border: 1px solid var(--border-color);
@@ -120,12 +133,12 @@ a:hover {
   box-shadow: 0 4px 20px rgba(0,0,0,0.06);
 }
 
-/* 🔹 Sombras suaves */
+
 .shadow-soft {
   box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 
-/* 🔹 Rodapé */
+
 .footer-icons, .footer-fb-icons {
   box-shadow: 0 4px 15px rgba(0,0,0,0.1);
   background-color: rgba(255, 255, 255, 0.25);
@@ -153,7 +166,7 @@ a:hover {
   letter-spacing: 1px;
 }
 
-/* 🔹 Preloader padrão */
+
 #preloader {
   position: fixed;
   inset: 0;

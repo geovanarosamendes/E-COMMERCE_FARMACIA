@@ -30,9 +30,9 @@ const footer = () => {
 
           <div className="col-span-4 md:col-span-12 lg:col-span-4">
             <img
-              src={getImagePath("/footer/logo.png")}
+              src={getImagePath("/logo/Logo.png")}
               alt="logo"
-              className="pb-8"
+              className="pb-8 w-40 h-16 bt-8" 
             />
             <div className="flex gap-4">
               <Link
@@ -44,7 +44,8 @@ const footer = () => {
                   src={getImagePath("/footer/facebook.svg")}
                   alt="facebook"
                   width={15}
-                  height={20}
+                  height={10}
+                  
                 />
               </Link>
               <Link

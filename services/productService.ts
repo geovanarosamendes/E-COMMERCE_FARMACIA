@@ -1,4 +1,4 @@
-// app/services/productService.ts
+
 import Papa from "papaparse";
 
 export interface Product {
@@ -33,9 +33,9 @@ export const fetchProducts = async (): Promise<Product[]> => {
       id: Number(row.id),
       name: row.nome,
       description: row.descricao,
-      image: row.foto,
+      image: row.imgUrl,
       price: Number(row.preco),
-      promotion: row.promocao === "true" || row.promocao === "1",
+      promotion: String(row.promocao).toLowerCase() === "true",
       category: row.categoria,
     }));
 

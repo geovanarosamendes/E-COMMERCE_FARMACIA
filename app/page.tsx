@@ -1,14 +1,16 @@
 
+import { Toolbar } from "@mui/material";
 import BannersTop from "./components/Banners/BannerTop";
-import Carousel from "./components/Banners/Carousel";
 import FeaturedProducts from "./components/Product/FeaturedProducts";
+import InfoActions from "./components/Informations/InfoActions";
 
 export default function Home() {
  
   
   return (
     <main className="min-h-screen">
-      <Carousel/>
+     
+      <InfoActions/>
       <BannersTop />
       <FeaturedProducts/>
     </main>

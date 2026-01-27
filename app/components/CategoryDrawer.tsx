@@ -38,9 +38,9 @@ export default function CategoryDrawer() {
         }}
         onClick={() => setDrawerOpen(true)}
         onMouseOver={(e) => (e.currentTarget.style.color = '#FF9900')}
-        onMouseOut={(e) => (e.currentTarget.style.color = 'white')}
+        onMouseOut={(e) => (e.currentTarget.style.color = 'black')}
       >
-        <MenuIcon sx={{color: "white" }} />
+        <MenuIcon sx={{color: "black" }} />
         Todas as categorias
       </Box>
 

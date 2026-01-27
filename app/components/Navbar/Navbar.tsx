@@ -14,7 +14,8 @@ import CategoryDrawer from '../CategoryDrawer';
 const Search = styled('div')({
   position: 'relative',
   borderRadius: '9999px',
-  backgroundColor: '#ffffff',
+  border: '1px solid #ccc',
+  backgroundColor: '#f5f1f1',
   display: 'flex',
   alignItems: 'center',
   flexGrow: 1,
@@ -39,14 +40,14 @@ const StyledInputBase = styled(InputBase)({
     padding: '8px 8px 8px 0',
     paddingLeft: `calc(1em + 32px)`,
     fontSize: '0.9rem',
+    color: '#000000',
   },
 });
 
 const Navbar = () => {
-  const TOP_CATEGORIES = ['Medicamentos', 'Beleza', 'Vitaminas', 'Higiene'];
 
   return (
-    <AppBar position="sticky" color="primary"  sx={{ minHeight: { xs: 100, md: 160, lg: 140 } }}>
+    <AppBar position="sticky" color="default" sx={{ minHeight: { xs: 100, md: 160, lg: 140 }  }}>
       <Toolbar
         sx={{
           display: 'flex',
@@ -69,27 +70,29 @@ const Navbar = () => {
         >
           <Link href="/" passHref>
             <Image
-              src="/Logo/logo.png"
+              src="/logo/Logo.png"
               alt="Logo"
-              width={130}
-              height={55}
+              width={150}
+              height={50}
               priority
-              style={{ cursor: 'pointer', maxHeight: '55px' }}
+              style={{ cursor: 'pointer', height: 'auto' }}
             />
           </Link>
-
-          <Box sx={{ flexGrow: 1, maxWidth: 500 }}>
-            <Search>
-              <SearchIconWrapper>
-                <SearchIcon sx={{ color: '#FF9900' }} />
-              </SearchIconWrapper>
-              <StyledInputBase placeholder="Buscar…" />
-            </Search>
-          </Box>
 
           <CartButton />
         </Box>
 
+      
+        <Box sx={{ flexGrow: 1, maxWidth: 500 }}>
+          <Search>
+            <SearchIconWrapper>
+              <SearchIcon sx={{ color: '#FF9900' }} />
+            </SearchIconWrapper>
+            <StyledInputBase placeholder="Buscar..." />
+          </Search>
+        </Box>
+
+      
   
         <Box
           sx={{
@@ -103,25 +106,6 @@ const Navbar = () => {
           }}
         >
           <CategoryDrawer />
-          <Box sx={{ display: 'flex', gap: 3 }}>
-            {TOP_CATEGORIES.map((cat) => (
-              <Link
-                key={cat}
-                href={`/categoria/${cat.toLowerCase()}`}
-                style={{
-                  color: 'white',
-                  fontSize: '0.95rem',
-                  transition: '0.2s',
-                  fontWeight: 500,
-                  cursor: 'pointer',
-                }}
-                onMouseOver={(e) => (e.currentTarget.style.color = '#FF9900')}
-                onMouseOut={(e) => (e.currentTarget.style.color = 'white')}
-              >
-                {cat}
-              </Link>
-            ))}
-          </Box>
         </Box>
       </Toolbar>
     </AppBar>
