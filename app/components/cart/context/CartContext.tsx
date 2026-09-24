@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, useReducer, useEffect } from "react";
+import { createContext, useContext, useReducer, useEffect, useRef } from "react";
 
 export interface CartItem {
   id: number;
@@ -94,6 +94,7 @@ export const useCart = () => useContext(CartContext);
 
 export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [state, dispatch] = useReducer(cartReducer, initialState);
+  const canPersist = useRef(false);
 
   useEffect(() => {
     const stored = localStorage.getItem("cart");
@@ -103,6 +104,10 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   useEffect(() => {
+    if (!canPersist.current) {
+      canPersist.current = true;
+      return;
+    }
     localStorage.setItem("cart", JSON.stringify(state.items));
   }, [state.items]);
 

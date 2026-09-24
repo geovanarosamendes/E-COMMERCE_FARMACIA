@@ -1,78 +1,10 @@
 'use client';
-import React from 'react';
-import { Box, Typography, Chip, Rating, IconButton } from '@mui/material';
-import AddToCartButton from '../cart/AddToCartButton';
+import Link from 'next/link';
+import { Heart, ShoppingCart } from 'lucide-react';
 import { Product } from '@/services/productService';
-import Image from 'next/image';
-
-interface ProductCardProps {
-  product: Product;
-}
-
-const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  return (
-    <Box
-      sx={{
-        width: 200,
-        backgroundColor: '#fff',
-        borderRadius: 2,
-        boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-        overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 1,
-        p: 1,
-      }}
-    >
-      <Box sx={{ width: '100%', height: 180, position: 'relative' }}>
-        {product.promotion && (
-          <Chip
-            label="Promoção"
-            color="secondary"
-            size="small"
-            sx={{
-              position: 'absolute',
-              top: 8,
-              left: 8,
-              backgroundColor: '#FF9900',
-              color: 'white',
-              fontWeight: 'bold',
-            }}
-          />
-        )}
-        <Image
-          src={product.image}
-          alt={product.name}
-          fill
-          style={{ objectFit: 'contain' }}
-        />
-      </Box>
-
-      <Typography
-        variant="subtitle1"
-        sx={{ fontWeight: 600, fontSize: '0.9rem', height: 40, overflow: 'hidden' }}
-      >
-        {product.name}
-      </Typography>
-
-      <Typography
-        variant="body2"
-        sx={{ fontSize: '0.7rem', maxHeight: 30,  }}
-      >
-        {product.description}
-      </Typography>
-
-        <Rating defaultValue={4} size="small" />
-
-      <Typography variant="h6" sx={{ fontWeight: 700, color: '#23c4ad', fontSize: '1rem' }}>
-        R$ {product.price.toFixed(2)}
-      </Typography>
-
-      <Box sx={{ height: '1px', backgroundColor: '#e4e4e4', my: 0.5 }} />
-      <AddToCartButton product={product} />
-  
-    </Box>
-  );
-};
-
-export default ProductCard;
+import { useCart } from '../cart/context/CartContext';
+export default function ProductCard({product}:{product:Product}){const {dispatch}=useCart();return <article className="flex h-full min-h-[390px] flex-col rounded-2xl border border-[var(--line)] bg-white p-3 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+ <div className="relative mb-3 flex h-44 items-center justify-center overflow-hidden rounded-xl bg-white"><Link href={`/product-page?id=${product.id}`} className="h-full w-full"><img src={product.image} alt={product.name} className="h-full w-full object-contain p-2" loading="lazy"/></Link>{product.promotion&&<span className="absolute left-1 top-1 rounded-md bg-[var(--orange)] px-2 py-1 text-[11px] font-bold text-white">OFERTA</span>}<button aria-label="Favoritar" className="absolute right-1 top-1 grid h-8 w-8 place-items-center rounded-full bg-white text-[var(--muted)] shadow"><Heart size={17}/></button></div>
+ <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-[var(--brand)]">{product.category||'Farmácia Faustino'}</p><Link href={`/product-page?id=${product.id}`} className="line-clamp-2 min-h-11 text-sm font-semibold leading-snug hover:text-[var(--brand)]">{product.name}</Link><p className="mt-1 line-clamp-1 text-xs text-[var(--muted)]">{product.description||'Disponível para entrega ou retirada'}</p>
+ <div className="mt-auto pt-3"><span className="text-xs text-[var(--muted)]">A partir de</span><div className="mb-3 text-xl font-extrabold text-[var(--ink)]">{product.price.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</div><button onClick={()=>dispatch({type:'ADD_ITEM',payload:{id:product.id,name:product.name,price:product.price,image:product.image,quantity:1}})} className="focus-ring flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[var(--brand)] text-sm font-bold text-white transition hover:bg-[var(--brand-dark)]"><ShoppingCart size={18}/>Adicionar</button></div>
+ </article>}

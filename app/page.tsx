@@ -1,18 +1,6 @@
-
-import { Toolbar } from "@mui/material";
 import BannersTop from "./components/Banners/BannerTop";
 import FeaturedProducts from "./components/Product/FeaturedProducts";
 import InfoActions from "./components/Informations/InfoActions";
-
-export default function Home() {
- 
-  
-  return (
-    <main className="min-h-screen">
-     
-      <InfoActions/>
-      <BannersTop />
-      <FeaturedProducts/>
-    </main>
-  );
-}
+import { BadgePercent, Clock3, PackageCheck, ShieldCheck } from "lucide-react";
+const benefits=[{icon:PackageCheck,title:'Retire na loja',text:'Seu pedido pronto rapidinho'},{icon:Clock3,title:'Entrega expressa',text:'Receba no mesmo dia'},{icon:BadgePercent,title:'Ofertas online',text:'Preços especiais no site'},{icon:ShieldCheck,title:'Compra segura',text:'Seus dados protegidos'}];
+export default function Home(){return <main><BannersTop/><section aria-label="Benefícios" className="site-container -mt-1 grid grid-cols-2 overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-sm md:grid-cols-4">{benefits.map(({icon:Icon,title,text},index)=><div key={title} className={`flex items-center gap-3 border-[var(--line)] p-4 ${index%2?'':'border-r'} border-b md:border-b-0 md:border-r last:border-r-0`}><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--brand-soft)] text-[var(--brand)]"><Icon size={21}/></span><span><b className="block text-sm">{title}</b><span className="hidden text-xs text-[var(--muted)] sm:block">{text}</span></span></div>)}</section><InfoActions/><FeaturedProducts/></main>}
